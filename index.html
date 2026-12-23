@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Trava: a página não pode abrir nenhuma conexão nem carregar nada de fora. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; form-action 'none'; base-uri 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="description" content="Invente uma senha e veja em quanto tempo uma RTX a derruba. E sorteie passphrases engraçadas em português.">
+  <meta name="theme-color" content="#1a0f35">
+  <title>Fadiga de Senha</title>
+  <link rel="icon" href="imagens/icone.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+  <main>
+    <header>
+      <h1><svg id="titulo" class="pontos"><title>fadiga de senha</title></svg></h1>
+      <p>Invente uma senha e veja uma placa de vídeo martelar até ela desmontar. Só vale senha de mentira: a de verdade não se digita em site nenhum, nem neste.</p>
+    </header>
+
+    <section class="teste" aria-label="Bancada de teste">
+      <canvas id="bancada" aria-hidden="true"></canvas>
+      <div class="termometro" aria-hidden="true">
+        <span class="marca" data-em="0">na hora</span>
+        <span class="marca" data-em="1">um miojo</span>
+        <span class="marca" data-em="2">1 dia</span>
+        <span class="marca" data-em="3">1 ano</span>
+        <span class="marca" data-em="4">desde Cabral</span>
+        <span class="marca" data-em="5">primeiros humanos</span>
+        <span class="marca" data-em="6">dinossauros</span>
+        <span class="marca" data-em="7">fim do Sol</span>
+        <span id="ponteiro"></span>
+      </div>
+    </section>
+
+    <form id="formulario" class="entrada" autocomplete="off">
+      <label for="senha">senha inventada</label>
+      <input id="senha" type="text" maxlength="160" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" data-1p-ignore data-lpignore="true" data-bwignore data-form-type="other">
+      <div class="exemplos">
+        <span>Exemplos:</span>
+        <button type="button" data-exemplo="S3nh@123!">S3nh@123!</button>
+        <button type="button" data-exemplo="xkqzvtrw">xkqzvtrw</button>
+        <button type="button" data-exemplo="pao-de-queijo-quantico-42">pao-de-queijo-quantico-42</button>
+        <button type="button" data-exemplo="q7#Lw2!vZp9&amp;Rt4x">q7#Lw2!vZp9&amp;Rt4x</button>
+      </div>
+    </form>
+
+    <div class="paineis">
+      <section class="resultado" aria-label="Resultado">
+        <p id="cenario"></p>
+        <svg id="tempo" class="pontos"></svg>
+        <p id="comparacao" class="comparacao"></p>
+        <p id="placar" class="placar"></p>
+        <button id="acelerar" class="forte" type="button">Acelerar o tempo</button>
+        <dl id="numeros">
+          <div><dt>Combinações a testar</dt><dd id="total"></dd></div>
+          <div><dt>Conta de luz do ataque</dt><dd id="luz"></dd></div>
+        </dl>
+        <p id="falado" class="so-leitor" aria-live="polite"></p>
+      </section>
+
+      <section>
+        <h2>Onde ela racha</h2>
+        <ul id="trechos" class="trechos"></ul>
+        <p id="bits" class="nota"></p>
+      </section>
+    </div>
+
+    <section class="faixa">
+      <h2>A mesma senha em outros lugares</h2>
+      <p class="nota">O que muda mais não é a placa, é como o site guardou a senha. Escolha um quadro para testar nele.</p>
+      <table>
+        <thead><tr id="cofres"><td></td></tr></thead>
+        <tbody id="cenarios"></tbody>
+      </table>
+    </section>
+
+    <section class="faixa gerador">
+      <h2>Sorteie uma passphrase</h2>
+      <fieldset id="tamanhos"><legend class="so-leitor">Tamanho da frase</legend></fieldset>
+      <p id="frase" class="frase"></p>
+      <p><span id="aviso"></span> <span id="resistencia" class="nota"></span></p>
+      <div class="botoes">
+        <button id="sortear" class="forte" type="button">Sortear outra</button>
+        <button id="testar" type="button">Testar na bancada</button>
+        <button id="copiar" type="button">Copiar</button>
+      </div>
+    </section>
+
+    <footer class="faixa">
+      <h2>Como a conta é feita</h2>
+      <p>As velocidades são medições reais do hashcat em cada placa. O tempo é a média: o atacante acerta, em geral, na metade do caminho. A estimativa é pessimista de propósito e supõe que ele conhece até as listas deste gerador.</p>
+      <p>No cinema a senha cai letra por letra. Na vida real, ou o palpite inteiro está certo ou não vale nada. Por isso aqui ela aguenta, aguenta e desmonta de uma vez.</p>
+      <p>Uma senha que já vazou cai na hora, por maior que seja, e este simulador só conhece as listas dele. Tudo roda no seu aparelho: nada é salvo nem enviado.</p>
+    </footer>
+  </main>
+
+  <script src="js/palavras.js"></script>
+  <script src="js/calculo.js"></script>
+  <script src="js/gerador.js"></script>
+  <script src="js/letras.js"></script>
+  <script src="js/calor.js"></script>
+  <script src="js/bancada.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
