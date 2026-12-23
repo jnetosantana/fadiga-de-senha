@@ -2,6 +2,8 @@
 
 Invente uma senha e veja uma RTX martelar até ela desmontar. Depois sorteie uma passphrase brasileira que aguenta o tranco.
 
+**[Abrir o simulador](https://jnetosantana.github.io/fadiga-de-senha/)** (funciona no celular)
+
 ![A senha pao-de-queijo-quantico-42 desmonta na hora; uma frase de dez partes resiste por milhares de anos](imagens/demonstracao.gif)
 
 `pao-de-queijo-quantico-42` parece ótima, mas cai na hora num site que guarda mal as senhas. O simulador mostra por quê.
@@ -25,7 +27,7 @@ Os exemplos desta tabela são públicos, então não use nenhum deles. Sorteie o
 
 ## Como rodar
 
-Abra o `index.html` no navegador. Não tem instalação, dependência nem servidor.
+Use o [link acima](https://jnetosantana.github.io/fadiga-de-senha/) ou baixe o projeto e abra o `index.html` no navegador. Não tem instalação, dependência nem servidor.
 
 Para rodar os testes (Node.js 20 ou mais novo):
 
